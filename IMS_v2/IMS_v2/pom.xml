@@ -1,85 +1,86 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-<!--
-/////////////////////////////////////////////
-//
-// Name: POM.XML
-//
-// Description:
-//
-// Version history:
-//
-// v1.1 || type : Change || Jun 18, 2026 || TaukirS (ER 1002 - patient mst apis)
-// v1.2 || type : Change || Jun 24, 2026 || TaukirS (ER 1003 - validation and generalize response and error coding)
-// v1.3 || type : Change || Jul 01, 2026 || TaukirS (ER 1006 - mapStruct setup changes)
-// v1.4 || type : Change || Jul 29, 2026 || TaukirS (ER 1011 - flyway integration & add office and provider in patient)
-// v1.5 || type : Change || Aug 16, 2026 || TaukirS (ER 1012 - visit type entity code)
-// v1.6 || type : Change || Aug 23, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
-////////////////////////////////////////////////
--->
-	<modelVersion>4.0.0</modelVersion>
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.0</version>
-		<relativePath/> <!-- lookup parent from repository -->
-	</parent>
-	<groupId>com.tsTech.practice</groupId>
-	<artifactId>IMS_v2</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
-	<url/>
-	<licenses>
-		<license/>
-	</licenses>
-	<developers>
-		<developer/>
-	</developers>
-	<scm>
-		<connection/>
-		<developerConnection/>
-		<tag/>
-		<url/>
-	</scm>
-	<properties>
-		<java.version>21</java.version>
-		<!--// Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)		-->
-		<org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
-		<sonar.host.url>http://localhost:9000/</sonar.host.url>
-		<sonar.projectKey>com.tsTech.practice:IMS_v2</sonar.projectKey>
-	</properties>
-	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
-		</dependency>
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <!--
+    /////////////////////////////////////////////
+    //
+    // Name: POM.XML
+    //
+    // Description:
+    //
+    // Version history:
+    //
+    // v1.1 || type : Change || Jun 18, 2026 || TaukirS (ER 1002 - patient mst apis)
+    // v1.2 || type : Change || Jun 24, 2026 || TaukirS (ER 1003 - validation and generalize response and error coding)
+    // v1.3 || type : Change || Jul 01, 2026 || TaukirS (ER 1006 - mapStruct setup changes)
+    // v1.4 || type : Change || Jul 29, 2026 || TaukirS (ER 1011 - flyway integration & add office and provider in patient)
+    // v1.5 || type : Change || Aug 16, 2026 || TaukirS (ER 1012 - visit type entity code)
+    // v1.6 || type : Change || Aug 23, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
+    // v1.7 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
+    ////////////////////////////////////////////////
+    -->
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.0</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.tsTech.practice</groupId>
+    <artifactId>IMS_v2</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name/>
+    <description/>
+    <url/>
+    <licenses>
+        <license/>
+    </licenses>
+    <developers>
+        <developer/>
+    </developers>
+    <scm>
+        <connection/>
+        <developerConnection/>
+        <tag/>
+        <url/>
+    </scm>
+    <properties>
+        <java.version>21</java.version>
+        <!--// Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)		-->
+        <org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
+        <sonar.host.url>http://localhost:9000/</sonar.host.url>
+        <sonar.projectKey>com.tsTech.practice:IMS_v2</sonar.projectKey>
+    </properties>
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
 
-		<dependency>
-			<groupId>org.postgresql</groupId>
-			<artifactId>postgresql</artifactId>
-			<scope>runtime</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<optional>true</optional>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc-test</artifactId>
-			<scope>test</scope>
-		</dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
         <!--//Start Jun 18, 2026 TaukirS (ER 1001 - patient mst setup) | Added model mapper dependency-->
         <!-- Source: https://mvnrepository.com/artifact/org.modelmapper/modelmapper -->
         <dependency>
@@ -89,133 +90,166 @@
             <scope>compile</scope>
         </dependency>
         <!--//End Jun 18, 2026 TaukirS (ER 1001 - patient mst setup)-->
-		<!--//Start Jun 24, 2026 TaukirS (ER 1003 - validation and generalize response and error coding)-->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-validation</artifactId>
-		</dependency>
-		<!--//End Jun 24, 2026 TaukirS (ER 1003 - validation and generalize response and error coding)-->
-		<!--//Start Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
-		<dependency>
-			<groupId>org.mapstruct</groupId>
-			<artifactId>mapstruct</artifactId>
-			<version>${org.mapstruct.version}</version>
-		</dependency>
-		<!--//End Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
+        <!--//Start Jun 24, 2026 TaukirS (ER 1003 - validation and generalize response and error coding)-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-validation</artifactId>
+        </dependency>
+        <!--//End Jun 24, 2026 TaukirS (ER 1003 - validation and generalize response and error coding)-->
+        <!--//Start Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>${org.mapstruct.version}</version>
+        </dependency>
+        <!--//End Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
 
-<!--		//Start Jul 29, 2026 TaukirS (ER 1011 - flyway integration & add office and provider in patient)-->
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-flyway</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.flywaydb</groupId>
-			<artifactId>flyway-database-postgresql</artifactId>
-		</dependency>
-<!--		//End Jul 29, 2026 TaukirS (ER 1011 - flyway integration & add office and provider in patient)-->
+        <!--		//Start Jul 29, 2026 TaukirS (ER 1011 - flyway integration & add office and provider in patient)-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
+        <!--		//End Jul 29, 2026 TaukirS (ER 1011 - flyway integration & add office and provider in patient)-->
 
-<!--		//Start Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding)-->
-		<dependency>
-			<groupId>org.openapitools</groupId>
-			<artifactId>jackson-databind-nullable</artifactId>
-			<version>0.2.10</version>
-		</dependency>
-<!--		//End Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding)-->
+        <!--		//Start Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding)-->
+        <dependency>
+            <groupId>org.openapitools</groupId>
+            <artifactId>jackson-databind-nullable</artifactId>
+            <version>0.2.10</version>
+        </dependency>
+        <!--		//End Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding)-->
 
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-jackson2</artifactId>
-		</dependency>
-	</dependencies>
+        <!--//Start Dec 01, 2026 TaukirS (ER 1023 - spring security setup coding)-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
 
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<configuration>
-					<excludes>
-						<exclude>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</exclude>
-					</excludes>
-				</configuration>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<executions>
-					<execution>
-						<id>default-compile</id>
-						<phase>compile</phase>
-						<goals>
-							<goal>compile</goal>
-						</goals>
-						<configuration>
-							<annotationProcessorPaths>
-								<path>
-									<groupId>org.projectlombok</groupId>
-									<artifactId>lombok</artifactId>
-								</path>
-								<!--//Start Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
-								<path>
-									<groupId>org.projectlombok</groupId>
-									<artifactId>lombok-mapstruct-binding</artifactId>
-									<version>0.2.0</version>
-								</path>
-								<path>
-									<groupId>org.mapstruct</groupId>
-									<artifactId>mapstruct-processor</artifactId>
-									<version>${org.mapstruct.version}</version>
-								</path>
-								<!--//End Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
-							</annotationProcessorPaths>
-						</configuration>
-					</execution>
-					<execution>
-						<id>default-testCompile</id>
-						<phase>test-compile</phase>
-						<goals>
-							<goal>testCompile</goal>
-						</goals>
-						<configuration>
-							<annotationProcessorPaths>
-								<path>
-									<groupId>org.projectlombok</groupId>
-									<artifactId>lombok</artifactId>
-								</path>
-								<!--//Start Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
-								<path>
-									<groupId>org.projectlombok</groupId>
-									<artifactId>lombok-mapstruct-binding</artifactId>
-									<version>0.2.0</version>
-								</path>
-								<path>
-									<groupId>org.mapstruct</groupId>
-									<artifactId>mapstruct-processor</artifactId>
-									<version>${org.mapstruct.version}</version>
-								</path>
-								<!--//End Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
-							</annotationProcessorPaths>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.sonarsource.scanner.maven</groupId>
-				<artifactId>sonar-maven-plugin</artifactId>
-				<version>5.7.0.6970</version>
-			</plugin>
-			<!-- //Start Aug 16, 2026 TaukirS (ER 1012 - visit type entity code) -->
-			<!-- Plugin required, wherever we need to update the already executed migration file, and to match the checksum with flyway history table -->
-			<plugin>
-				<groupId>org.flywaydb</groupId>
-				<artifactId>flyway-maven-plugin</artifactId>
-				<version>12.4.0</version>
-			</plugin>
-			<!-- //End Aug 16, 2026 TaukirS (ER 1012 - visit type entity code) -->
-		</plugins>
-	</build>
+        <!--Jwt dependency-->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+            <version>0.13.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+            <version>0.13.0</version>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+            <version>0.13.0</version>
+        </dependency>
+        <!--Jwt dependency-->
+
+
+        <!--security testing dependency-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!--//End Dec 01, 2026 TaukirS (ER 1023 - spring security setup coding)-->
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-jackson2</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <exclude>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                        </exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-compile</id>
+                        <phase>compile</phase>
+                        <goals>
+                            <goal>compile</goal>
+                        </goals>
+                        <configuration>
+                            <annotationProcessorPaths>
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok</artifactId>
+                                </path>
+                                <!--//Start Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok-mapstruct-binding</artifactId>
+                                    <version>0.2.0</version>
+                                </path>
+                                <path>
+                                    <groupId>org.mapstruct</groupId>
+                                    <artifactId>mapstruct-processor</artifactId>
+                                    <version>${org.mapstruct.version}</version>
+                                </path>
+                                <!--//End Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
+                            </annotationProcessorPaths>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>default-testCompile</id>
+                        <phase>test-compile</phase>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                        <configuration>
+                            <annotationProcessorPaths>
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok</artifactId>
+                                </path>
+                                <!--//Start Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok-mapstruct-binding</artifactId>
+                                    <version>0.2.0</version>
+                                </path>
+                                <path>
+                                    <groupId>org.mapstruct</groupId>
+                                    <artifactId>mapstruct-processor</artifactId>
+                                    <version>${org.mapstruct.version}</version>
+                                </path>
+                                <!--//End Jul 01, 2026 TaukirS (ER 1006 - mapStruct setup changes)-->
+                            </annotationProcessorPaths>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.7.0.6970</version>
+            </plugin>
+            <!-- //Start Aug 16, 2026 TaukirS (ER 1012 - visit type entity code) -->
+            <!-- Plugin required, wherever we need to update the already executed migration file, and to match the checksum with flyway history table -->
+            <plugin>
+                <groupId>org.flywaydb</groupId>
+                <artifactId>flyway-maven-plugin</artifactId>
+                <version>12.4.0</version>
+            </plugin>
+            <!-- //End Aug 16, 2026 TaukirS (ER 1012 - visit type entity code) -->
+        </plugins>
+    </build>
 
 </project>
