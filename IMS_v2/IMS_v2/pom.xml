@@ -17,6 +17,7 @@
     // v1.5 || type : Change || Aug 16, 2026 || TaukirS (ER 1012 - visit type entity code)
     // v1.6 || type : Change || Aug 23, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
     // v1.7 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
+    // v1.8 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
     ////////////////////////////////////////////////
     -->
     <modelVersion>4.0.0</modelVersion>
@@ -155,6 +156,17 @@
             <scope>test</scope>
         </dependency>
         <!--//End Dec 01, 2026 TaukirS (ER 1023 - spring security setup coding)-->
+
+        <!--//Start Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)-->
+        <!--Swagger dependency-->
+        <!-- Source: https://mvnrepository.com/artifact/org.springdoc/springdoc-openapi-starter-webmvc-ui -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.2.1</version>
+        </dependency>
+        <!--Swagger dependency-->
+        <!--//End Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)-->
 
         <dependency>
             <groupId>org.springframework.boot</groupId>

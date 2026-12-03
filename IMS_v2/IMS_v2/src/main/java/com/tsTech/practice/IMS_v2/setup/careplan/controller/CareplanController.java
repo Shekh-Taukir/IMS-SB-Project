@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.setup.careplan.dto.request.CareplanPatchReques
 import com.tsTech.practice.IMS_v2.setup.careplan.dto.request.CareplanRequest;
 import com.tsTech.practice.IMS_v2.setup.careplan.dto.response.CareplanResponse;
 import com.tsTech.practice.IMS_v2.setup.careplan.service.CareplanService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,12 +22,18 @@ import java.util.List;
 // Version history:
 //
 // v1.1 || type : Change || Sep 04, 2026 || TaukirS (ER 1017 - careplan mst entity coding)
+// v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// //////////////////////////////////////////
 
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/v1/careplan")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Careplan Management",
+        description = "Endpoints for creating, updating, and retrieving careplans"
+)
 public class CareplanController {
 
     private final CareplanService careplanService;

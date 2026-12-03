@@ -7,6 +7,7 @@ import com.tsTech.practice.IMS_v2.security.dto.response.UserMstResponse;
 import com.tsTech.practice.IMS_v2.security.entity.UserMst;
 import com.tsTech.practice.IMS_v2.security.service.AuthService;
 import com.tsTech.practice.IMS_v2.security.service.UserMstService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -34,12 +35,18 @@ import java.util.Arrays;
 //
 // v1.1 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
 // v1.2 || type : Change || Dec 02, 2026 || TaukirS (ER 1024 - refresh token and sessions and security authentication)
+// v1.3 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// /////////////////////////////////////////////
 
 @RestController
 @RequestMapping("/v1/auth")
 @RequiredArgsConstructor
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Authentication",
+        description = "Endpoints for signup, login, logout, and refresh token apis"
+)
 public class AuthController {
     private final UserMstService userService;
     private final AuthService authService;

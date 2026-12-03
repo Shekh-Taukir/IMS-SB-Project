@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.dto.request.VnCareplanPat
 import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.dto.request.VnCareplanIcdMapRequest;
 import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.dto.response.VnCareplanIcdMapResponse;
 import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.service.VnCareplanIcdMapService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,12 +22,18 @@ import java.util.List;
 // Version history:
 //
 // v1.1 || type : Change || Sep 08, 2026 || TaukirS (ER 1021 - vn careplan icd map entity coding)
+// v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// //////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/vn-careplan/{vnCareplanId}/icd-map")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Visit Note Careplan ICDs Management",
+        description = "Endpoints for creating, updating, and retrieving of icd maps that are added in visit-note's careplan"
+)
 public class VnCareplanIcdMapController {
 
     private final VnCareplanIcdMapService service;
