@@ -6,6 +6,7 @@ import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.dto.request.VnCareplanPat
 import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.dto.request.VnCareplanRequest;
 import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.dto.response.VnCareplanResponse;
 import com.tsTech.practice.IMS_v2.visitNote.vnCareplan.service.VnCareplanService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -23,13 +24,19 @@ import java.util.List;
 // Version history:
 //
 // v1.1 || type : Change || Sep 04, 2026 || TaukirS (ER 1018 - visit careplan entity coding)
+// v1.2 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// //////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/visit/{pn_Id}/vn-careplan")
-public class VnCareplanController {  
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Visit Note Careplan Management",
+        description = "Endpoints for creating, updating, and retrieving careplans which are added in visit notes"
+)
+public class VnCareplanController {
 
     private final VnCareplanService vnCareplanService;
     private static final String ID_URL = "/{id}";

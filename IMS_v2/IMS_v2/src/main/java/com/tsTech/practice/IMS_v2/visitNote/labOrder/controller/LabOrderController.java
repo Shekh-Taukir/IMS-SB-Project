@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.visitNote.labOrder.dto.request.LabOrderPatchRe
 import com.tsTech.practice.IMS_v2.visitNote.labOrder.dto.request.LabOrderRequest;
 import com.tsTech.practice.IMS_v2.visitNote.labOrder.dto.response.LabOrderResponse;
 import com.tsTech.practice.IMS_v2.visitNote.labOrder.service.LabOrderService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,11 +22,18 @@ import java.util.List;
 // Version history:
 //
 // v1.1 || type : Change || Sep 06, 2026 || TaukirS (ER 1019 - lab order entity coding)
+// v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
+
 /// //////////////////////////////////////////
 
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/v1/lab-order")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Lab Order Management",
+        description = "Endpoints for creating, updating, and retrieving lab orders of patients"
+)
 public class LabOrderController {
 
     private final LabOrderService labOrderService;

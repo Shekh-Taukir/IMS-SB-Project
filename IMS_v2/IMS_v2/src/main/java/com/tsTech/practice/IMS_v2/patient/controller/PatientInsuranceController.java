@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.patient.dto.records.NextPriorityRecord;
 import com.tsTech.practice.IMS_v2.patient.dto.records.request.PatientInsuranceRequest;
 import com.tsTech.practice.IMS_v2.patient.dto.records.response.PatientInsuranceResponse;
 import com.tsTech.practice.IMS_v2.patient.service.PatientInsuranceService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -13,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
-////////////////////////////////////////////////
+/// /////////////////////////////////////////////
 //
 // Name: Patient Insurance Controller
 //
@@ -23,12 +24,19 @@ import java.util.Map;
 //
 // v1.1 || type : Change || Jun 25, 2026 || TaukirS (ER 1003 - validation and generalize response and error coding)
 // v1.2 || type : Change || Jul 24, 2026 || TaukirS (ER 1007 - logging and dto to record changes)
-////////////////////////////////////////////////
+// v1.3 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
+
+/// /////////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 //Jul 24, 2026 TaukirS (ER 1007 - logging and dto to record changes) - added /v1 and /{patId} as patient insurance is depended on patient entirely
 @RequestMapping("/v1/{patId}/pat_ins")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Patient Insurance Management",
+        description = "Endpoints for creating, updating, and retrieving patient insurances"
+)
 public class PatientInsuranceController {
 
     private final PatientInsuranceService patientInsuranceService;
@@ -41,7 +49,7 @@ public class PatientInsuranceController {
     }
 
     @GetMapping("/nxt-priority")
-    public ResponseEntity<NextPriorityRecord> getNextPriority (@PathVariable("patId") Long patientId) {
+    public ResponseEntity<NextPriorityRecord> getNextPriority(@PathVariable("patId") Long patientId) {
         return ResponseEntity.ok(patientInsuranceService.getNextPriority(patientId));
     }
 
@@ -51,13 +59,15 @@ public class PatientInsuranceController {
     }
 
     @PostMapping("")
-    public ResponseEntity<PatientInsuranceResponse> addPatientInsuranceById(@PathVariable("patId") Long patientId,@Valid @RequestBody PatientInsuranceRequest patientInsuranceRequest) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(patientInsuranceService.addPatientInsuranceById(patientId, patientInsuranceRequest));
+    public ResponseEntity<PatientInsuranceResponse> addPatientInsuranceById(@PathVariable("patId") Long patientId, @Valid @RequestBody PatientInsuranceRequest patientInsuranceRequest) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                             .body(patientInsuranceService.addPatientInsuranceById(patientId, patientInsuranceRequest));
     }
 
     @DeleteMapping(idUrl)
     public ResponseEntity<Boolean> deletePatientInsuranceById(@PathVariable("patId") Long patientId, @PathVariable("id") Long insId) {
-        return ResponseEntity.status(HttpStatus.OK).body(patientInsuranceService.deletePatientInsuranceById(patientId, insId));
+        return ResponseEntity.status(HttpStatus.OK)
+                             .body(patientInsuranceService.deletePatientInsuranceById(patientId, insId));
     }
 
     @PutMapping(idUrl)
@@ -66,7 +76,7 @@ public class PatientInsuranceController {
     }
 
     @PatchMapping(idUrl)
-    public ResponseEntity<PatientInsuranceResponse> patchPatientInsuranceById(@PathVariable("patId") Long patientId, @PathVariable("id") Long insId, @RequestBody Map<String, Object> patchUpdates){
+    public ResponseEntity<PatientInsuranceResponse> patchPatientInsuranceById(@PathVariable("patId") Long patientId, @PathVariable("id") Long insId, @RequestBody Map<String, Object> patchUpdates) {
         return ResponseEntity.ok(patientInsuranceService.patchPatientInsuranceById(patientId, insId, patchUpdates));
     }
 }

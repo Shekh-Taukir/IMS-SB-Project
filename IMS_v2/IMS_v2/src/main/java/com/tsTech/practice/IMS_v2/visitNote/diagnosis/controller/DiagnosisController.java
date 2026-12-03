@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.request.DiagnosisCreat
 import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.request.DiagnosisPatchRequest;
 import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.response.DiagnosisResponse;
 import com.tsTech.practice.IMS_v2.visitNote.diagnosis.service.DiagnosisService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -12,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/////////////////////////////////////////////
+/// //////////////////////////////////////////
 //
 // Name: Diagnosis Controller
 //
@@ -21,11 +22,18 @@ import java.util.List;
 // Version history:
 //
 // v1.1 || type : Change || Aug 21, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
+// v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
+
 /////////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Diagnosis Management",
+        description = "Endpoints for creating, updating, and retrieving diagnosis which are added against visits"
+)
 public class DiagnosisController {
 
     private final DiagnosisService diagnosisService;
@@ -33,32 +41,32 @@ public class DiagnosisController {
     private static final String ID_URL = "/{id}";
 
     @PostMapping(VISIT_URL)
-    public ResponseEntity<DiagnosisResponse> createDiagnosis(@PathVariable("pnId") Long pnId, @Valid @RequestBody DiagnosisCreateRequest request){
+    public ResponseEntity<DiagnosisResponse> createDiagnosis(@PathVariable("pnId") Long pnId, @Valid @RequestBody DiagnosisCreateRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(diagnosisService.createDiagnosis(pnId, request));
     }
 
-    @GetMapping(VISIT_URL+ID_URL)
-    public ResponseEntity<DiagnosisResponse> getDiagnosisById(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId){
+    @GetMapping(VISIT_URL + ID_URL)
+    public ResponseEntity<DiagnosisResponse> getDiagnosisById(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId) {
         return ResponseEntity.ok(diagnosisService.getDiagnosisById(pnId, diagnosisId));
     }
 
     @GetMapping("/diagnosis/patient/{patId}")
-    public ResponseEntity<List<DiagnosisResponse>> getDiagnosisByPatientId(@PathVariable("patId") Long patientId){
+    public ResponseEntity<List<DiagnosisResponse>> getDiagnosisByPatientId(@PathVariable("patId") Long patientId) {
         return ResponseEntity.ok(diagnosisService.getDiagnosisByPatientId(patientId));
     }
 
-    @PutMapping(VISIT_URL+ID_URL)
-    public ResponseEntity<DiagnosisResponse> updateDiagnosis(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId, @Valid @RequestBody DiagnosisCreateRequest request){
+    @PutMapping(VISIT_URL + ID_URL)
+    public ResponseEntity<DiagnosisResponse> updateDiagnosis(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId, @Valid @RequestBody DiagnosisCreateRequest request) {
         return ResponseEntity.ok(diagnosisService.updateDiagnosis(pnId, diagnosisId, request));
     }
 
-    @PatchMapping(VISIT_URL+ID_URL)
-    public ResponseEntity<DiagnosisResponse> patchUpdateDiangnosisById(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId, @RequestBody DiagnosisPatchRequest request){
+    @PatchMapping(VISIT_URL + ID_URL)
+    public ResponseEntity<DiagnosisResponse> patchUpdateDiangnosisById(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId, @RequestBody DiagnosisPatchRequest request) {
         return ResponseEntity.ok(diagnosisService.patchUpdateDiangnosisById(pnId, diagnosisId, request));
     }
 
-    @DeleteMapping(VISIT_URL+ID_URL)
-    public ResponseEntity<Void> deleteDiagnosisById(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId){
+    @DeleteMapping(VISIT_URL + ID_URL)
+    public ResponseEntity<Void> deleteDiagnosisById(@PathVariable("pnId") Long pnId, @PathVariable("id") Long diagnosisId) {
         diagnosisService.deleteDiagnosisById(pnId, diagnosisId);
         return ResponseEntity.noContent().build();
     }

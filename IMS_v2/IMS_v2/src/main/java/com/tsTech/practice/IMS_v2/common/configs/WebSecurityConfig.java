@@ -21,6 +21,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 // Version history:
 //
 // v1.1 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
+// v1.2 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// /////////////////////////////////////////////
 
@@ -31,7 +32,12 @@ public class WebSecurityConfig {
     private final JwtAuthFilter jwtAuthFilter;
     private static final String[] publicRoutes = {
             "/error/**",
-            "/v1/auth/**"
+            "/v1/auth/**",
+            //Start Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html"
+            //End Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
     };
 
     @Bean

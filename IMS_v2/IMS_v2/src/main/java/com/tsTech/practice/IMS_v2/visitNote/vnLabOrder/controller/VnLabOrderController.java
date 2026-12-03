@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.dto.request.VnLabOrderPat
 import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.dto.request.VnLabOrderRequest;
 import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.dto.response.VnLabOrderResponse;
 import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.service.VnLabOrderService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -22,12 +23,18 @@ import java.util.List;
 //
 // v1.1 || type : Change || Sep 08, 2026 || TaukirHp (ER 1020 - vn lab order entity coding)
 // v1.2 || type : Change || Sep 11, 2026 || TaukirS (ER 1020 - vn lab order entity coding)
+// v1.3 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// //////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/visit/{pn_Id}/vn-labOrder")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Visit Note Lab Order Management",
+        description = "Endpoints for creating, updating, and retrieving lab orders which are linked to visit notes"
+)
 public class VnLabOrderController {
 
     private final VnLabOrderService vnLabOrderService;

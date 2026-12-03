@@ -3,6 +3,7 @@ package com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.controller;
 import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.dto.request.VnLabOrderIcdMapRequest;
 import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.dto.response.VnLabOrderIcdMapResponse;
 import com.tsTech.practice.IMS_v2.visitNote.vnLabOrder.service.VnLabOrderIcdMapService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -20,12 +21,18 @@ import java.util.List;
 // Version history:
 //
 // v1.1 || type : Change || Sep 11, 2026 || TaukirS (ER 1022 - vn lab order icd map entity coding)
+// v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// //////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/vn-labOrder/{vnLabOrderId}/icd-map")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Visit Note Lab Order ICDs Management",
+        description = "Endpoints for creating, updating, and retrieving of icd maps that are added in visit-note's lab order"
+)
 public class VnLabOrderIcdMapController {
 
     private final VnLabOrderIcdMapService service;

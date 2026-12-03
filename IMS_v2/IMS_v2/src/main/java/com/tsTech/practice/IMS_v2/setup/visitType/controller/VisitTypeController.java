@@ -3,6 +3,7 @@ package com.tsTech.practice.IMS_v2.setup.visitType.controller;
 import com.tsTech.practice.IMS_v2.setup.visitType.dto.request.VisitTypeRequest;
 import com.tsTech.practice.IMS_v2.setup.visitType.dto.response.VisitTypeResponse;
 import com.tsTech.practice.IMS_v2.setup.visitType.service.VisitTypeService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -21,12 +22,18 @@ import java.util.Map;
 // Version history:
 //
 // v1.1 || type : Change || Aug 15, 2026 || TaukirS (ER 1012 - visit type entity code)
+// v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
-/////////////////////////////////////////////
+/// //////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/visit-type")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "Visit Type Management",
+        description = "Endpoints for creating, updating, and retrieving visit types"
+)
 public class VisitTypeController {
 
     private final VisitTypeService visitTypeService;

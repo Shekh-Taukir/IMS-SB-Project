@@ -5,6 +5,7 @@ import com.tsTech.practice.IMS_v2.setup.icd.dto.request.IcdRequest;
 import com.tsTech.practice.IMS_v2.setup.icd.dto.response.IcdResponse;
 import com.tsTech.practice.IMS_v2.setup.icd.dto.response.IcdSearchResponse;
 import com.tsTech.practice.IMS_v2.setup.icd.service.IcdService;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -24,12 +25,18 @@ import java.util.Map;
 //
 // v1.1 || type : Change || Aug 17, 2026 || TaukirS (ER 1014 - icd entity setup coding)
 // v1.2 || type : Change || Aug 22, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
+// v1.3 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 
 /// //////////////////////////////////////////
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/v1/icd")
+//Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+@Tag(
+        name = "ICD Management",
+        description = "Endpoints for creating, updating, and retrieving ICDs"
+)
 public class IcdController {
 
     private final IcdService icdService;
