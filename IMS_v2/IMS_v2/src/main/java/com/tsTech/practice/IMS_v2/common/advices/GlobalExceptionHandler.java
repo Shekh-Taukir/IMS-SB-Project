@@ -4,6 +4,7 @@ import com.tsTech.practice.IMS_v2.common.exception.BusinessValidationException;
 import com.tsTech.practice.IMS_v2.common.exception.DuplicateResourceException;
 import com.tsTech.practice.IMS_v2.common.exception.InvalidPatchRequestException;
 import com.tsTech.practice.IMS_v2.common.exception.ResourceNotFoundException;
+import io.jsonwebtoken.JwtException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -12,6 +13,8 @@ import org.springframework.context.i18n.LocaleContextHolder;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -35,6 +38,7 @@ import java.util.*;
 // v1.5 || type : Change || Jul 31, 2026 || TaukirS (ER 1011 - flyway integration & add office and provider in patient)
 // v1.6 || type : Change || Aug 31, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
 // v1.7 || type : Change || Sep 07, 2026 || TaukirS (ER 1018 - visit careplan entity coding)
+// v1.8 || type : Change || Dec 02, 2026 || TaukirS (ER 1024 - refresh token and sessions and security authentication)
 
 /// /////////////////////////////////////////////
 
@@ -199,6 +203,44 @@ public class GlobalExceptionHandler {
     //End Sep 07, 2026 TaukirS (ER 1018 - visit careplan entity coding)
 
     //End Aug 31, 2026 TaukirS (ER 1016 - diagnosis entity coding)
+
+    //Start Dec 02, 2026 TaukirS (ER 1024 - refresh token and sessions and security authentication)
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ApiResponse<?>> handleAuthenticationException(AuthenticationException exception, HttpServletRequest servletRequest) {
+        log.error(
+                "API => {}:{} | Authentication exception occurred | exception : ",
+                servletRequest.getMethod(), servletRequest.getRequestURL(), exception
+        );
+        return getApiResponseObj(
+                HttpStatus.UNAUTHORIZED, exception.getMessage(),
+                "AUTHENTICATION_EXCEPTION"
+        );
+    }
+
+    @ExceptionHandler(JwtException.class)
+    public ResponseEntity<ApiResponse<?>> handleJwtException(JwtException exception, HttpServletRequest servletRequest) {
+        log.error(
+                "API => {}:{} | Jwt exception occurred | exception : ",
+                servletRequest.getMethod(), servletRequest.getRequestURL(), exception
+        );
+        return getApiResponseObj(
+                HttpStatus.UNAUTHORIZED, exception.getMessage(),
+                "JWT_EXCEPTION"
+        );
+    }
+
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<ApiResponse<?>> handleAccessDeniedException(AccessDeniedException exception, HttpServletRequest servletRequest) {
+        log.error(
+                "API => {}:{} | Access Denied Exception occurred | exception : ",
+                servletRequest.getMethod(), servletRequest.getRequestURL(), exception
+        );
+        return getApiResponseObj(
+                HttpStatus.FORBIDDEN, exception.getMessage(),
+                "ACCESS_DENIED"
+        );
+    }
+    //End Dec 02, 2026 TaukirS (ER 1024 - refresh token and sessions and security authentication)
 
     // =========================================================================
     //  Internal Helper Methods

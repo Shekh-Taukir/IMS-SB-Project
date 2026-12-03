@@ -1,8 +1,8 @@
 package com.tsTech.practice.IMS_v2.security.filter;
 
 import com.tsTech.practice.IMS_v2.security.entity.UserMst;
-import com.tsTech.practice.IMS_v2.security.service.JwtService;
 import com.tsTech.practice.IMS_v2.security.service.UserMstService;
+import com.tsTech.practice.IMS_v2.security.service.internal.JwtService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -68,7 +68,8 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
 
         } catch (Exception ex) {
-            handlerExceptionResolver.resolveException(request, response, new ServletWebRequest(request, response), ex);
+            //Dec 02, 2026 TaukirS (ER 1024 - refresh token and sessions and security authentication) - 3rd argument should be null, to throw the exception properly till global exception handler
+            handlerExceptionResolver.resolveException(request, response, null, ex);
         }
     }
 }
