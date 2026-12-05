@@ -9,6 +9,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ import java.util.List;
 //
 // v1.1 || type : Change || Sep 04, 2026 || TaukirS (ER 1017 - careplan mst entity coding)
 // v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
+// v1.1 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
 
 /// //////////////////////////////////////////
 
@@ -40,6 +42,7 @@ public class CareplanController {
     private static final String ID_URL = "/{id}";
 
     @PostMapping("")
+    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR')")
     public ResponseEntity<CareplanResponse> createCareplan(@Valid @RequestBody CareplanRequest request) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -47,21 +50,25 @@ public class CareplanController {
     }
 
     @GetMapping(ID_URL)
+    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR', 'ADMIN')")
     public ResponseEntity<CareplanResponse> getCareplanById(@PathVariable("id") Long careplanId) {
         return ResponseEntity.ok(careplanService.getCareplanById(careplanId));
     }
 
     @GetMapping("")
+    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR', 'ADMIN')")
     public ResponseEntity<List<CareplanResponse>> getCareplanList() {
         return ResponseEntity.ok(careplanService.getCareplanList());
     }
 
     @PutMapping(ID_URL)
+    @PreAuthorize("hasRole('DOCTOR')")
     public ResponseEntity<CareplanResponse> updateCareplanById(@PathVariable("id") Long careplanId, @Valid @RequestBody CareplanRequest request) {
         return ResponseEntity.ok(careplanService.updateCareplanById(careplanId, request));
     }
 
     @DeleteMapping(ID_URL)
+    @PreAuthorize("hasRole('DOCTOR')")
     public ResponseEntity<Void> deleteCareplanById(@PathVariable("id") Long careplanId) {
         careplanService.deleteCareplanById(careplanId);
         return ResponseEntity
@@ -70,9 +77,8 @@ public class CareplanController {
     }
 
     @PatchMapping(ID_URL)
+    @PreAuthorize("hasRole('DOCTOR')")
     public ResponseEntity<CareplanResponse> patchCareplanById(@PathVariable("id") Long careplanId, @RequestBody CareplanPatchRequest request) {
         return ResponseEntity.ok(careplanService.patchCareplanById(careplanId, request));
     }
-
-
 }

@@ -1,5 +1,6 @@
 package com.tsTech.practice.IMS_v2.security.entity;
 
+import com.tsTech.practice.IMS_v2.security.enums.Role;
 import jakarta.persistence.*;
 import lombok.*;
 import org.jspecify.annotations.Nullable;
@@ -20,6 +21,7 @@ import java.util.Set;
 // Version history:
 //
 // v1.1 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
+// v1.1 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
 
 /// //////////////////////////////////////////
 
@@ -49,8 +51,10 @@ public class UserMst implements UserDetails {
     @Column(nullable = false)
     private String password;
 
+    //Dec 04, 2026 TaukirS (ER 1026 - role based authentication setup)- changed to Enum type
     @Column(nullable = false)
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private Role role;
 
     @Builder.Default
     @Column(nullable = false)
@@ -59,7 +63,7 @@ public class UserMst implements UserDetails {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return Set.of(
-                new SimpleGrantedAuthority("ROLE_" + this.role)
+                new SimpleGrantedAuthority("ROLE_" + this.role.name())
         );
     }
 

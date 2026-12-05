@@ -7,7 +7,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -22,10 +24,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 //
 // v1.1 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
 // v1.2 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
+// v1.3 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
 
 /// /////////////////////////////////////////////
 
 @Configuration
+@EnableWebSecurity
+@EnableMethodSecurity   //Dec 04, 2026 TaukirS (ER 1026 - role based authentication setup)
 @RequiredArgsConstructor
 public class WebSecurityConfig {
 

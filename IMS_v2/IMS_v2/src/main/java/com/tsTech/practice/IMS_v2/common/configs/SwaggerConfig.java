@@ -23,6 +23,7 @@ import java.util.stream.Stream;
 // Version history:
 //
 // v1.1 || type : Change || Nov 24, 2026 || TaukirS (ER 107 - authorization system and swagger integration)
+// v1.2 || type : Change || Dec 05, 2026 || TaukirS (ER 1026 - role based authentication setup)
 
 /// /////////////////////////////////////////////
 
@@ -31,6 +32,7 @@ import java.util.stream.Stream;
         info = @Info(
                 title = "Prod Ready IMS",
                 version = "2.25",
+                //Dec 05, 2026 TaukirS (ER 1026 - role based authentication setup) - updated the description to show the list of roles and its access.
                 description = """
                         API Documentation for the IMS V2 System.
                         
@@ -43,6 +45,14 @@ import java.util.stream.Stream;
                         ### 🔐 Authentication
                         1. Call the login endpoint under **Authentication** to get a JWT token.
                         2. Click the **Authorize** button (top right) and paste your token.
+                        
+                        ### 🛡️ Role-Based Access Control (RBAC)
+                         Role | Access Scope | Demo Login (Email / Password) |
+                                | :--- | :--- | :--- |
+                                | **`FRONT_DESK`** | Patient registration, Cases, and Insurance management | `frontdesk@ims.com` / `Pass@123` |
+                                | **`CLINICAL_STAFF`** | Pre-visit vitals, intake notes, and drafting lab orders | `nurse@ims.com` / `Pass@123` |
+                                | **`DOCTOR`** | Full clinical access: Diagnoses, Careplans, and signing Visit Notes | `doctor@ims.com` / `Pass@123` |
+                                | **`ADMIN`** | Master data setup (Offices, Providers, ICD Codes) & patient overrides | `admin@ims.com` / `Pass@123` |
                         """
         ),
         servers = {
