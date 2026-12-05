@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,6 +24,7 @@ import java.util.Map;
 //
 // v1.1 || type : Change || Aug 20, 2026 || TaukirS (ER 1015 - visitnote entity coding)
 // v1.2 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
+// v1.3 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
 
 /// //////////////////////////////////////////
 
@@ -41,33 +43,39 @@ public class VisitNoteController {
     private static final String ID_URL = "/{id}";
 
     @PostMapping("/visit")
+    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR')")
     public ResponseEntity<VisitNoteResponse> createVisit(@Valid @RequestBody VisitNoteRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(visitNoteService.createVisit(request));
     }
 
     @GetMapping(PAT_URL + ID_URL)
+    @PreAuthorize("hasAnyRole('FRONT_DESK', 'CLINICAL_STAFF', 'DOCTOR', 'ADMIN')")
     public ResponseEntity<VisitNoteResponse> getVisitById(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId) {
         return ResponseEntity.ok(visitNoteService.getVisitById(patientId, pnId));
     }
 
     @GetMapping(PAT_URL)
+    @PreAuthorize("hasAnyRole('FRONT_DESK', 'CLINICAL_STAFF', 'DOCTOR', 'ADMIN')")
     public ResponseEntity<List<VisitNoteResponse>> getAllVisits(@PathVariable("patId") Long patientId) {
         return ResponseEntity.ok(visitNoteService.getAllVisits(patientId));
     }
 
 
     @PutMapping(PAT_URL + ID_URL)
+    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR')")
     public ResponseEntity<VisitNoteResponse> updateVisitById(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId, @Valid @RequestBody VisitNoteRequest request) {
         return ResponseEntity.ok(visitNoteService.updateVisitById(patientId, pnId, request));
     }
 
     @DeleteMapping(PAT_URL + ID_URL)
+    @PreAuthorize("hasAnyRole('DOCTOR')")
     public ResponseEntity<Void> deleteVisitById(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId) {
         visitNoteService.deleteVisitById(patientId, pnId);
         return ResponseEntity.noContent().build();
     }
 
     @PatchMapping(PAT_URL + ID_URL)
+    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR')")
     public ResponseEntity<VisitNoteResponse> patchUpdateVisitById(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId, @RequestBody Map<String, Object> patchUpdate) {
         return ResponseEntity.ok(visitNoteService.patchUpdateVisitById(patientId, pnId, patchUpdate));
     }

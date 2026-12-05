@@ -5,6 +5,7 @@ import com.tsTech.practice.IMS_v2.common.exception.ResourceNotFoundException;
 import com.tsTech.practice.IMS_v2.security.dto.request.SignupRequest;
 import com.tsTech.practice.IMS_v2.security.dto.response.UserMstResponse;
 import com.tsTech.practice.IMS_v2.security.entity.UserMst;
+import com.tsTech.practice.IMS_v2.security.mapper.UserMstMapper;
 import com.tsTech.practice.IMS_v2.security.repository.UserMstRepository;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 /// /////////////////////////////////////////////
 //
 // Name: User Mst Service
@@ -25,6 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 // Version history:
 //
 // v1.1 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
+// v1.1 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
 
 /// /////////////////////////////////////////////
 
@@ -36,6 +40,7 @@ public class UserMstService implements UserDetailsService {
 
     private final UserMstRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final UserMstMapper userMstMapper;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
@@ -75,8 +80,17 @@ public class UserMstService implements UserDetailsService {
 
         //turns into UserMstResponse, and return it.
         return new UserMstResponse(
-                savedUser.getId(), savedUser.getEmail(), user.getName(),
+                savedUser.getId(), savedUser.getEmail(), savedUser.getName(),
                 savedUser.getRole(), savedUser.getIsActive()
         );
     }
+
+    //Start Dec 04, 2026 TaukirS (ER 1026 - role based authentication setup)
+    public List<UserMstResponse> getUsersList() {
+        log.debug("getUsersList  | fetching users");
+        return userMstMapper.toResponseList(
+                userRepository.findAll()
+        );
+    }
+    //End Dec 04, 2026 TaukirS (ER 1026 - role based authentication setup)
 }
