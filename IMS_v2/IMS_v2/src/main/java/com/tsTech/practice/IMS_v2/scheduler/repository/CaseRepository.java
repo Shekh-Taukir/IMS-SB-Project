@@ -24,18 +24,21 @@ import java.util.function.Function;
 //
 // v1.1 || type : Change || Aug 16, 2026 || TaukirS (ER 1013 - case master coding)
 // v1.2 || type : Change || Aug 21, 2026 || TaukirS (ER 1015 - visitnote entity coding)
+// v1.3 || type : Change || Dec 06, 2026 || TaukirS (ER 1027 - add auditing fields and its impl)
 /////////////////////////////////////////////
 
 @Repository
 public interface CaseRepository extends JpaRepository<Case, Long> {
 
+    //Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl) - added createdBy and updatedBy fields
     //Aug 21, 2026 TaukirS (ER 1015 - visitnote entity coding) - added query constants for office and patient name expression
     String sqlQueryP1 ="""
             SELECT 
                 c.name as name, c.description as description, c.note as note, 
                 pat.tranId as patientId, off.tranId as officeId, """+
                 SqlQueryConstants.PATIENT_NAME_EXPR +","+SqlQueryConstants.OFFICE_NAME_EXPR+"""
-                ,c.tranId as tranId, c.createdAt as createdAt, c.updatedAt as updatedAt, c.isActive as isActive 
+                , c.tranId as tranId, c.createdAt as createdAt, c.updatedAt as updatedAt, 
+                c.createdBy as createdBy, c.updatedBy as updatedBy, c.isActive as isActive 
             FROM 
                 Case c 
             INNER JOIN 

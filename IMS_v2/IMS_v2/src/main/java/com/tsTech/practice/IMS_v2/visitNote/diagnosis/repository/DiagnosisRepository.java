@@ -25,15 +25,18 @@ import java.util.function.Function;
 //
 // v1.1 || type : Change || Aug 21, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
 // v1.2 || type : Change || Sep 12, 2026 || TaukirS (ER 1021 - vn careplan icd map entity coding)
+// v1.3 || type : Change || Dec 06, 2026 || TaukirS (ER 1027 - add auditing fields and its impl)
 
 /// //////////////////////////////////////////
 
 @Repository
 public interface DiagnosisRepository extends JpaRepository<Diagnosis, Long> {
 
+    //Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl) - added createdBy and updatedBy fields
     String sqlQuery = """
             SELECT
-                diag.tranId as tranId, diag.createdAt as createdAt, diag.updatedAt as updatedAt, diag.isActive as isActive,
+                diag.tranId as tranId, diag.createdAt as createdAt, diag.updatedAt as updatedAt, 
+                diag.createdBy as createdBy, diag.updatedBy as updatedBy, diag.isActive as isActive,
                 vn.description as vnDescription,""" + SqlQueryConstants.PATIENT_NAME_EXPR + """
                 , diag.visitNote.tranId as pnId, diag.patient.tranId as patientId, diag.takenAt as takenAt, diag.note as note
             FROM

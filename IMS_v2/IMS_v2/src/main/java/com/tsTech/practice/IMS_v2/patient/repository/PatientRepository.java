@@ -13,7 +13,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Optional;
 
-////////////////////////////////////////////////
+/// /////////////////////////////////////////////
 //
 // Name: Patient Mst Repository
 //
@@ -27,19 +27,23 @@ import java.util.Optional;
 // v1.4 || type : Change || Aug 16, 2026 || TaukirS (ER 1013 - case master coding)
 // v1.5 || type : Change || Aug 21, 2026 || TaukirS (ER 1015 - visitnote entity coding)
 // v1.6 || type : Change || Aug 23, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
-////////////////////////////////////////////////
+// v1.7 || type : Change || Dec 06, 2026 || TaukirS (ER 1027 - add auditing fields and its impl)
+
+/// /////////////////////////////////////////////
 
 @Repository
 public interface PatientRepository extends JpaRepository<Patient, Long> {
 
+    //Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl) - added createdBy and updatedBy fields
     //Aug 21, 2026 TaukirS (ER 1015 - visitnote entity coding) - added query constants for office and provider name expression
-    String sqlQuery ="""
+    String sqlQuery = """
             SELECT 
                 p.firstName AS firstName, p.lastName AS lastName, p.middleName AS middleName, p.aka AS aka, p.address1 as address1, 
                 p.address2 as address2, p.birthDate as birthDate, p.deceasedDate as deceasedDate, p.email as email, p.prefix as prefix, 
-                p.sex as sex, p.note as note, p.sexualOrientation as sexualOrientation, +
-                p.tranId as tranId, p.createdAt as createdAt, p.updatedAt as updatedAt, p.isActive as isActive, """ +
-                SqlQueryConstants.OFFICE_NAME_EXPR +", "+SqlQueryConstants.PROVIDER_NAME_EXPR+"""
+                p.sex as sex, p.note as note, p.sexualOrientation as sexualOrientation, 
+                p.tranId as tranId, p.createdAt as createdAt, p.updatedAt as updatedAt, 
+                p.createdBy as createdBy, p.updatedBy as updatedBy, p.isActive as isActive, """ +
+            SqlQueryConstants.OFFICE_NAME_EXPR + ", " + SqlQueryConstants.PROVIDER_NAME_EXPR + """
                 , off.tranId as officeId, prov.tranId as providerId 
             FROM 
                 Patient p 
@@ -51,10 +55,10 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
                 ON prov.tranId = p.provider.tranId """;
 
     //Start Jul 30, 2026 TaukirS (ER 1011 - flyway integration & add office and provider in patient)
-    @Query( sqlQuery )
+    @Query(sqlQuery)
     List<PatientProjection> findAllWithOfficeAndProvider();
 
-    @Query( sqlQuery + " where p.tranId = :patientId " )
+    @Query(sqlQuery + " where p.tranId = :patientId ")
     Optional<PatientProjection> findByIdWithOfficeAndProvider(@Param("patientId") Long patientId);
     //End Jul 30, 2026 TaukirS (ER 1011 - flyway integration & add office and provider in patient)
 
@@ -63,13 +67,13 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     // =========================================================================
 
     //Start Jul 01, 2026 TaukirS (ER 1005 - patient insurance setup)
-    default Patient getPatientEntityById(Long patientId){
+    default Patient getPatientEntityById(Long patientId) {
         //Aug 16, 2026 TaukirS (ER 1013 - case master coding) make the exception throwing logic common into function
         return unwrapOrThrow(findById(patientId), patientId);
     }
     //End Jul 01, 2026 TaukirS (ER 1005 - patient insurance setup)
 
-    default PatientProjection getPatientWithOfficeAndProviderEntityById(Long patientId){
+    default PatientProjection getPatientWithOfficeAndProviderEntityById(Long patientId) {
         //Aug 16, 2026 TaukirS (ER 1013 - case master coding) make the exception throwing logic common into function
         return unwrapOrThrow(findByIdWithOfficeAndProvider(patientId), patientId);
     }
@@ -83,9 +87,9 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
         return patient;
     }*/
 
-    default void patientExistsById(Long patientId){
+    default void patientExistsById(Long patientId) {
         //Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding) - made patient not found a common logic to throw ResourceNotFoundException for patient
-        if(!existsById(patientId))
+        if (!existsById(patientId))
             throw patientNotFound(patientId);
     }
 
@@ -93,14 +97,14 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     //  Internal Helper Methods
     // =========================================================================
 
-    private static <T> T unwrapOrThrow(Optional<T> result, Long patientId){
+    private static <T> T unwrapOrThrow(Optional<T> result, Long patientId) {
         //Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding) - made patient not found a common logic to throw ResourceNotFoundException for patient
-        return result.orElseThrow(()-> patientNotFound(patientId));
+        return result.orElseThrow(() -> patientNotFound(patientId));
     }
     //End Aug 16, 2026 TaukirS (ER 1013 - case master coding)
 
     //Start Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding)
-    private static ResourceNotFoundException patientNotFound(Long patientId){
+    private static ResourceNotFoundException patientNotFound(Long patientId) {
         return new ResourceNotFoundException("Patient", patientId);
     }
     //End Aug 23, 2026 TaukirS (ER 1016 - diagnosis entity coding)
