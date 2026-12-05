@@ -6,24 +6,28 @@ import lombok.*;
 import org.hibernate.annotations.ColumnDefault;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.data.annotation.CreatedBy;
 import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 import java.time.LocalDateTime;
 
-////////////////////////////////////////////////
+/// /////////////////////////////////////////////
 //
 // Name: Base Entity class
 //
- // Description:
+// Description:
 //
- // Version history:
+// Version history:
 //
 // v1.1 || type : Change || Jun 18, 2026 || TaukirS (ER 1001 - patient mst setup)
 // v1.2 || type : Change || Jul 23, 2026 || TaukirS (ER 1007 - logging and dto to record changes)
 // v1.3 || type : Change || Aug 14, 2026 || TaukirS (ER 1012 - visit type entity code)
-////////////////////////////////////////////////
+// v1.4 || type : Change || Dec 05, 2026 || TaukirS (ER 1027 - add auditing fields and its impl)
+
+/// /////////////////////////////////////////////
 
 @Getter
 @Setter
@@ -52,5 +56,14 @@ public abstract class BaseEntity {
 
     @JsonProperty("isActive")
     @Column(nullable = false)
-    private Boolean isActive=true;
+    private Boolean isActive = true;
+
+    //Start Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl)
+    @CreatedBy
+    @Column(updatable = false)
+    private Long createdBy;
+
+    @LastModifiedBy
+    private Long updatedBy;
+    //End Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl)
 }

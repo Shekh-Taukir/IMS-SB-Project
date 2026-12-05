@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
-/////////////////////////////////////////////
+/// //////////////////////////////////////////
 //
 // Name: Base Record
 //
@@ -17,22 +17,30 @@ import java.time.LocalDateTime;
 //
 // v1.1 || type : Change || Jul 24, 2026 || TaukirS (ER 1007 - logging and dto to record changes)
 // v1.2 || type : Change || Aug 17, 2026 || TaukirS (ER 1013 - case master coding)
-////////////////////////////////////////////////
+// v1.3 || type : Change || Dec 06, 2026 || TaukirS (ER 1027 - add auditing fields and its impl)
+
+/// /////////////////////////////////////////////
 
 public record BaseRecord(
 
-        // TODO:    1. Need to createdBy and updatedBY fields with default value for now.
+        // NOTE: doneTODO:    1. Need to createdBy and updatedBY fields with default value for now.
         //          2. Once the spring security is implemented, then need to updated createdBy and updatedBy fields with actual login user with default value,
 
         @JsonFormat(pattern = "yyyy-MM-dd hh:mm:ss")    //Jul 25, 2026 TaukirS (ER 1007 - logging and dto to record changes) - updated the date time format
         LocalDateTime createdAt,
-        
+
         @JsonFormat(pattern = "yyyy-MM-dd hh:mm:ss")    //Jul 25, 2026 TaukirS (ER 1007 - logging and dto to record changes) - updated the date time
         LocalDateTime updatedAt,
 
         @JsonProperty("isActive")
         @NotNull(message = "isActive field cannot be null")
         Boolean isActive,
+
+        //Start Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl)
+        Long createdBy,
+
+        Long updatedBy,
+        //End Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl)
 
         //Aug 17, 2026 TaukirS (ER 1013 - case master coding) - moved tranId to bottom, so that for every response, in client, one can see tranId easily
         Long tranId

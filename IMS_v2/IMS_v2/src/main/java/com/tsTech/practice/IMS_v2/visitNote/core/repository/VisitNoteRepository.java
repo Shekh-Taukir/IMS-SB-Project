@@ -24,14 +24,17 @@ import java.util.function.Function;
 //
 // v1.1 || type : Change || Aug 20, 2026 || TaukirS (ER 1015 - visitnote entity coding)
 // v1.2 || type : Change || Aug 21, 2026 || TaukirS (ER 1016 - diagnosis entity coding)
+// v1.3 || type : Change || Dec 06, 2026 || TaukirS (ER 1027 - add auditing fields and its impl)
 /////////////////////////////////////////////
 
 @Repository
 public interface VisitNoteRepository extends JpaRepository<VisitNote, Long> {
 
+    //Dec 06, 2026 TaukirS (ER 1027 - add auditing fields and its impl) - added createdBy and updatedBy fields
     String sqlQueryP1 = """
         select 
-            vn.tranId as tranId, vn.createdAt as createdAt, vn.updatedAt as updatedAt, vn.isActive as isActive,
+            vn.tranId as tranId, vn.createdAt as createdAt, vn.updatedAt as updatedAt, 
+            vn.createdBy as createdBy, vn.updatedBy as updatedBy, vn.isActive as isActive,
             vn.description as description, vn.encounterDate as encounterDate, vn.procedure as procedure, vn.note as note,
             pat.tranId as patientId, """+ SqlQueryConstants.PATIENT_NAME_EXPR +
             ", prov.tranId as providerId, " + SqlQueryConstants.PROVIDER_NAME_EXPR+
