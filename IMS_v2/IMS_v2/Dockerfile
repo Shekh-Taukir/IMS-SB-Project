@@ -17,6 +17,8 @@ WORKDIR /app
 COPY .mvn .mvn
 COPY pom.xml mvnw ./
 
+#//Dec 06, 2026 TaukirS (ER 1028 - dockerize the project) - added permission setting, to download the dependencies
+RUN chmod +x mvnw
 RUN ./mvnw dependency:go-offline
 
 COPY src ./src
