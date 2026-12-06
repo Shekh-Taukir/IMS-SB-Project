@@ -1,0 +1,59 @@
+#////////////////////////////////////////////////
+#//
+#// Name: Docker Compose
+#//
+#// Description:
+#//
+#// Version history:
+#//
+#// v1.1 || type : Change || Dec 06, 2026 || TaukirS (ER 1028 - dockerize the project)
+#////////////////////////////////////////////////
+version: "3.8"
+
+services:
+  #DB service
+  ims-v2-db:
+    image: postgres:17
+    container_name: ims-v2-db
+
+    #   to connect to db from system for checking something and all stuff
+    ports:
+      - "5435:5432"
+
+    environment:
+      POSTGRES_DB: ims-v2-db-dev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: admin
+
+    networks:
+      - imsV2Network
+
+    volumes:
+      - ims-v2-db-volume:/var/lib/postgres/data
+
+  #Code Service
+  ims-v2-service:
+    image: taukirpredator/ims-v2-service:latest
+    container_name: ims-v2-service
+
+    environment:
+      DB_SOURCE: ims-v2-db:5432/ims-v2-db-dev
+      DB_USERNAME: postgres
+      DB_PASSWORD: admin
+      SERVER_PORT: 9083
+
+    ports:
+      - "9083:9083"
+
+    networks:
+      - imsV2Network
+
+    depends_on:
+      - ims-v2-db
+
+
+volumes:
+  ims-v2-db-volume:
+
+networks:
+  imsV2Network:

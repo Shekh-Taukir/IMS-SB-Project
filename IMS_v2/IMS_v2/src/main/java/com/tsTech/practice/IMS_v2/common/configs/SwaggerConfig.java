@@ -22,8 +22,9 @@ import java.util.stream.Stream;
 //
 // Version history:
 //
-// v1.1 || type : Change || Nov 24, 2026 || TaukirS (ER 107 - authorization system and swagger integration)
+// v1.1 || type : Change || Nov 24, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 // v1.2 || type : Change || Dec 05, 2026 || TaukirS (ER 1026 - role based authentication setup)
+// v1.3 || type : Change || Dec 06, 2026 || TaukirS (ER 1028 - dockerize the project)
 
 /// /////////////////////////////////////////////
 
@@ -56,7 +57,9 @@ import java.util.stream.Stream;
                         """
         ),
         servers = {
-                @Server(url = "http://localhost:9081", description = "Local Development Server")
+                @Server(url = "http://localhost:9081", description = "Local Development Server"),
+                //Dec 06, 2026 TaukirS (ER 1028 - dockerize the project)
+                @Server(url = "http://localhost:9083", description = "Docker Development Server")
         },
         security = @SecurityRequirement(name = "bearerAuth")
 )
