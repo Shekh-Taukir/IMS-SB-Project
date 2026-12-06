@@ -25,7 +25,7 @@ import java.util.stream.Stream;
 // v1.1 || type : Change || Nov 24, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 // v1.2 || type : Change || Dec 05, 2026 || TaukirS (ER 1026 - role based authentication setup)
 // v1.3 || type : Change || Dec 06, 2026 || TaukirS (ER 1028 - dockerize the project)
-
+// v1.4 || type : Change || Dec 06, 2026 || TaukirS (ER 1029 - add a ping api)
 /// /////////////////////////////////////////////
 
 @Configuration
@@ -33,9 +33,14 @@ import java.util.stream.Stream;
         info = @Info(
                 title = "Prod Ready IMS",
                 version = "2.25",
+                //Dec 06, 2026 TaukirS (ER 1029 - add a ping api) - added source code reference to description
                 //Dec 05, 2026 TaukirS (ER 1026 - role based authentication setup) - updated the description to show the list of roles and its access.
                 description = """
                         API Documentation for the IMS V2 System.
+                        
+                        🔗 **Source Code:** [View on GitHub](https://github.com/Shekh-Taukir/IMS-practice-SB-Project)
+                        
+                        > **Note:** Hosted on Render's free tier—if the first request takes ~30–50 seconds, the server is waking up from sleep.
                         
                         ### 📂 API Groups
                         Use the **Select a definition** dropdown in the top-right corner to switch between modules:

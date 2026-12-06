@@ -25,6 +25,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 // v1.1 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
 // v1.2 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 // v1.3 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
+// v1.4 || type : Change || Dec 06, 2026 || TaukirS (ER 1029 - add a ping api)
 
 /// /////////////////////////////////////////////
 
@@ -41,8 +42,10 @@ public class WebSecurityConfig {
             //Start Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
             "/v3/api-docs/**",
             "/swagger-ui/**",
-            "/swagger-ui.html"
+            "/swagger-ui.html",
             //End Dec 03, 2026 TaukirS (ER 1025 - swagger integration for api docs)
+            //Dec 06, 2026 TaukirS (ER 1029 - add a ping api)
+            "/v1/user/ping"
     };
 
     @Bean
