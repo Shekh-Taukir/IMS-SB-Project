@@ -57,9 +57,12 @@ import java.util.stream.Stream;
                         """
         ),
         servers = {
+                //Dec 06, 2026 TaukirS (ER 1028 - dockerize the project) - added a production server in the server list
+                @Server(url = "https://ims-practice-sb-project.onrender.com", description = "Production Server"),
                 @Server(url = "http://localhost:9081", description = "Local Development Server"),
                 //Dec 06, 2026 TaukirS (ER 1028 - dockerize the project)
                 @Server(url = "http://localhost:9083", description = "Docker Development Server")
+
         },
         security = @SecurityRequirement(name = "bearerAuth")
 )
