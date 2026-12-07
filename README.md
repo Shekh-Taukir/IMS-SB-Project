@@ -19,6 +19,42 @@ A production-ready, end-to-end **Clinical & Hospital Information Management Syst
 
 ---
 
+## 🏗 System Architecture & Security Flow
+
+```mermaid
+flowchart LR
+    Client([Swagger UI / REST Client]) -->|HTTPS Request| Render[Render Cloud Container<br/>Java 21 + Spring Boot]
+    Cron([cron-job.org<br/>Mon–Fri Keep-Alive]) -->|HEAD /v1/user/ping| Render
+
+    subgraph Spring Boot Application
+        Render --> JwtFilter{JwtAuthenticationFilter}
+        JwtFilter -->|/v1/auth/** & /v1/user/ping| PublicCtrl[Public Endpoints<br/>DB-Free Ping / Login / Refresh]
+        JwtFilter -->|Bearer JWT| SecContext[SecurityContext +<br/>4-Tier @PreAuthorize RBAC]
+        SecContext --> Controller[16 REST Controllers<br/>Java Record DTOs]
+        Controller --> Mapper[MapStruct Mappers]
+        Mapper --> Service[Transactional Service Layer]
+        Service --> Audit[JPA AuditorAware<br/>createdBy / updatedBy]
+        Audit --> Repo[Spring Data JPA]
+    end
+
+    Repo <-->|Hibernate Validate +<br/>Flyway V1..V20| Neon[(Neon Serverless<br/>PostgreSQL)]
+```
+
+## 🔄 End-to-End Clinical Workflow (4-Tier RBAC)
+
+```mermaid
+flowchart TD
+    A[🛡 ADMIN<br/>Master Data Setup] -->|Configures Offices, Providers,<br/>Visit Types, ICD Codes & Templates| B[🏥 FRONT_DESK<br/>Patient Onboarding]
+    B -->|Registers Patient, Attaches<br/>Insurance & Opens Clinical Case| C[🩺 CLINICAL_STAFF<br/>Pre-Visit Intake]
+    C -->|Records Vitals, Intake Notes<br/>& Drafts Preliminary Lab Orders| D[👨‍⚕️ DOCTOR<br/>Physician Consultation]
+    D -->|Completes Visit Notes, Assigns<br/>ICD Diagnoses & Approves Labs| E([✅ Completed Clinical Encounter])
+```
+
+1. **Master Data Setup (`ADMIN`):** Configure clinic Offices, Providers, Visit Types, ICD Codes, and Careplan Templates.
+2. **Patient Onboarding (`FRONT_DESK`):** Register patients, attach insurance policies, and open a clinical **Case**.
+3. **Pre-Visit Clinical Intake (`CLINICAL_STAFF`):** Record initial vitals, intake notes, and draft preliminary lab orders.
+4. **Physician Consultation (`DOCTOR`):** Complete **Visit Notes**, assign ICD diagnoses, finalize care plans, and approve lab orders.
+
 ## 🛠️ Tech Stack
 
 | Category                  | Technology                                           |
@@ -32,18 +68,9 @@ A production-ready, end-to-end **Clinical & Hospital Information Management Syst
 
 ---
 
-## 🔄 End-to-End Clinical Workflow
-
-1. **Master Data Setup (`ADMIN`):** Configure clinic Offices, Providers, Visit Types, ICD Codes, and Careplan Templates.
-2. **Patient Onboarding (`FRONT_DESK`):** Register patients, attach insurance policies, and open a clinical **Case**.
-3. **Pre-Visit Clinical Intake (`CLINICAL_STAFF`):** Record initial vitals, intake notes, and draft preliminary lab orders.
-4. **Physician Consultation (`DOCTOR`):** Complete **Visit Notes**, assign ICD diagnoses, finalize care plans, and approve lab orders.
-
----
-
 ## 🧪 Demo Credentials (Role-Based Testing)
 
-Use the credentials below via `POST /api/auth/login` (or directly inside Swagger UI) to test role permissions:
+Use the credentials below via `POST /v1/auth/login` (or directly inside Swagger UI) to test role permissions:
 
 | Role                 | Access Scope                                                | Demo Email          | Password   |
 | :------------------- | :---------------------------------------------------------- | :------------------ | :--------- |
@@ -80,15 +107,15 @@ IMS-practice-SB-Project/
 
 ### Prerequisites
 
-- **Java 17+** & **Maven 3.9+**
-- **PostgreSQL 14+**
+- **Java 21+** & **Maven 3.9+**
+- **PostgreSQL 17+**
 
 ### Setup Steps
 
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com
+   git clone https://github.com/Shekh-Taukir/IMS-SB-Project
    cd IMS-practice-SB-Project/IMS_v2
    ```
 
@@ -118,5 +145,6 @@ IMS-practice-SB-Project/
 - [x] Flyway database migrations & JPA Auditing (`createdBy` / `updatedBy`)
 - [x] JWT Authentication with Refresh Tokens & 4-Tier RBAC
 - [x] Grouped OpenAPI / Swagger UI documentation
-- [ ] Dockerization & Cloud Deployment (Render + Cloud PostgreSQL)
+- [x] Dockerization & Cloud Deployment (Render + Cloud PostgreSQL)
+- [ ] Unit & Integration Testing (JUnit 5, Mockito, Testcontainers)
 - [ ] Event-driven Lab Order notifications using Apache Kafka
