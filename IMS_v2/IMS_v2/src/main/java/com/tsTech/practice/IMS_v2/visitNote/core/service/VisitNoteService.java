@@ -6,7 +6,7 @@ import com.tsTech.practice.IMS_v2.visitNote.core.dto.response.VisitNoteResponse;
 import java.util.List;
 import java.util.Map;
 
-public interface VisitNoteService{
+public interface VisitNoteService {
     VisitNoteResponse createVisit(VisitNoteRequest request);
 
     VisitNoteResponse getVisitById(Long patientId, Long pnId);

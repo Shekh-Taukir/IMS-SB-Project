@@ -182,6 +182,20 @@ public class VnLabOrderIcdMapServiceImpl implements VnLabOrderIcdMapService {
 
     }
 
+    @Override
+    public List<VnLabOrderIcdMapResponse> getVnLabOrderIcdMapListPerVisit(Long pnId) {
+        log.debug("Entering getVnLabOrderIcdMapListPerVisit | pnId: {}", pnId);
+
+        //get the list of details of icds and vnLabOrders that are added as lab orders in a single visit.
+        List<VnLabOrderIcdMapResponse> response = mapper.fromProjectionToResponse(
+                repository.getVnLabOrderIcdPerVisitNoteProjection(pnId)
+        );
+
+        logResult("VnLabOrderIcdMap List Retrieved", "getVnLabOrderIcdMapList", null, pnId, response);
+
+        return response;
+    }
+
     // =========================================================================
     //  Internal Helper Methods
     // =========================================================================

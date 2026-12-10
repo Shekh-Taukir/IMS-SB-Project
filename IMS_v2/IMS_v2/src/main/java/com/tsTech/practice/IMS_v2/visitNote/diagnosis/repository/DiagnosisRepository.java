@@ -61,6 +61,10 @@ public interface DiagnosisRepository extends JpaRepository<Diagnosis, Long> {
     Optional<Diagnosis> findByVisitNote_TranId(Long pnId);
     //End Sep 12, 2026 TaukirS (ER 1021 - vn careplan icd map entity coding)
 
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
+    @Query(sqlQuery + " AND pat.tranId = :patientId WHERE diag.visitNote.tranId = :pnId")
+    DiagnosisProjection getDiagnosisProjectionListByPnId(@Param("patientId") Long patientId, @Param("pnId") Long pnId);
+
 
     // =========================================================================
     //  Default Methods

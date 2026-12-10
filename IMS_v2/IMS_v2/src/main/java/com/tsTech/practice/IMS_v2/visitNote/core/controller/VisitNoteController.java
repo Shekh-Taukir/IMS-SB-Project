@@ -1,8 +1,10 @@
 package com.tsTech.practice.IMS_v2.visitNote.core.controller;
 
+import com.tsTech.practice.IMS_v2.visitNote.core.dto.request.AiVisitNoteInput;
 import com.tsTech.practice.IMS_v2.visitNote.core.dto.request.VisitNoteRequest;
 import com.tsTech.practice.IMS_v2.visitNote.core.dto.response.VisitNoteResponse;
 import com.tsTech.practice.IMS_v2.visitNote.core.service.VisitNoteService;
+import com.tsTech.practice.IMS_v2.visitNote.core.service.VisitNoteSummaryService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +27,7 @@ import java.util.Map;
 // v1.1 || type : Change || Aug 20, 2026 || TaukirS (ER 1015 - visitnote entity coding)
 // v1.2 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 // v1.3 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
+// v1.4 || type : Change || Dec 09, 2026 || TaukirS (ER 1030 - integrate ai tool for visitnote summary)
 
 /// //////////////////////////////////////////
 
@@ -39,6 +42,8 @@ import java.util.Map;
 public class VisitNoteController {
 
     private final VisitNoteService visitNoteService;
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
+    private final VisitNoteSummaryService visitNoteSummaryService;
     private static final String PAT_URL = "/patient/{patId}/visit";
     private static final String ID_URL = "/{id}";
 
@@ -78,5 +83,12 @@ public class VisitNoteController {
     @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR')")
     public ResponseEntity<VisitNoteResponse> patchUpdateVisitById(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId, @RequestBody Map<String, Object> patchUpdate) {
         return ResponseEntity.ok(visitNoteService.patchUpdateVisitById(patientId, pnId, patchUpdate));
+    }
+
+    @GetMapping("/ai-summary" + PAT_URL + ID_URL)
+    @PreAuthorize("hasAnyRole('FRONT_DESK', 'CLINICAL_STAFF', 'DOCTOR', 'ADMIN')")
+    public ResponseEntity<AiVisitNoteInput> getAiVisitNoteSummary(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId) {
+        AiVisitNoteInput result = visitNoteSummaryService.getAiVisitNoteSummary(patientId, pnId);
+        return ResponseEntity.ok(result);
     }
 }

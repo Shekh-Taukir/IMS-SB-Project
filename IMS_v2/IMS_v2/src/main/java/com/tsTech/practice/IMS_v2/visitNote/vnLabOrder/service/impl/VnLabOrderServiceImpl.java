@@ -52,7 +52,7 @@ public class VnLabOrderServiceImpl implements VnLabOrderService {
     @Transactional
     public VnLabOrderResponse createVnLabOrder(Long pnId, VnLabOrderRequest request) {
         log.debug("Entering createVnLabOrder | pnId: {}", pnId);
-        //checks that labOrder exists for following pnId or not, if exists then throws DuplicateEntity exception
+        //checks that labOrder  exists for following pnId or not, if exists then throws DuplicateEntity exception
         repository.checkLabOrderAndVisitExists(pnId, request.labOrderId());
         VisitNote visitNote = visitNoteRepository.getVisitNoteEntityById(pnId);
         LabOrder labOrder = labOrderRepository.getEntityById(request.labOrderId());
