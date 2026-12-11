@@ -25,6 +25,7 @@ import java.util.List;
 // v1.1 || type : Change || Sep 04, 2026 || TaukirS (ER 1017 - careplan mst entity coding)
 // v1.1 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
 // v1.1 || type : Change || Dec 04, 2026 || TaukirS (ER 1026 - role based authentication setup)
+// v1.1 || type : Change || Dec 09, 2026 || TaukirS (ER 1030 - integrate ai tool for visitnote summary)
 
 /// //////////////////////////////////////////
 
@@ -41,8 +42,9 @@ public class CareplanController {
     private final CareplanService careplanService;
     private static final String ID_URL = "/{id}";
 
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary) - updated the authorization, that admin and doctor can add new careplans
     @PostMapping("")
-    @PreAuthorize("hasAnyRole('CLINICAL_STAFF', 'DOCTOR')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR')")
     public ResponseEntity<CareplanResponse> createCareplan(@Valid @RequestBody CareplanRequest request) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -61,14 +63,16 @@ public class CareplanController {
         return ResponseEntity.ok(careplanService.getCareplanList());
     }
 
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
     @PutMapping(ID_URL)
-    @PreAuthorize("hasRole('DOCTOR')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CareplanResponse> updateCareplanById(@PathVariable("id") Long careplanId, @Valid @RequestBody CareplanRequest request) {
         return ResponseEntity.ok(careplanService.updateCareplanById(careplanId, request));
     }
 
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
     @DeleteMapping(ID_URL)
-    @PreAuthorize("hasRole('DOCTOR')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> deleteCareplanById(@PathVariable("id") Long careplanId) {
         careplanService.deleteCareplanById(careplanId);
         return ResponseEntity
@@ -76,8 +80,9 @@ public class CareplanController {
                 .build();
     }
 
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
     @PatchMapping(ID_URL)
-    @PreAuthorize("hasRole('DOCTOR')")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<CareplanResponse> patchCareplanById(@PathVariable("id") Long careplanId, @RequestBody CareplanPatchRequest request) {
         return ResponseEntity.ok(careplanService.patchCareplanById(careplanId, request));
     }

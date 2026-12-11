@@ -14,4 +14,7 @@ public interface VnLabOrderIcdMapService {
     List<VnLabOrderIcdMapResponse> updateVnLabOrderIcdMapById(Long vnLabOrderId, VnLabOrderIcdMapRequest request);
 
     void deleteVnLabOrderIcdMap(Long vnLabOrderId);
+
+    //Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
+    List<VnLabOrderIcdMapResponse> getVnLabOrderIcdMapListPerVisit(Long pnId);
 }

@@ -197,6 +197,20 @@ public class VnCareplanIcdMapServiceImpl implements VnCareplanIcdMapService {
         logResult("VnCareplanIcdMap Deleted", "deleteVnCareplanIcdMap", vnCareplanId, null, null);
     }
 
+    //Start Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
+    @Override
+    public List<VnCareplanIcdMapResponse> getVnCareplanIcdMapListPerVisit(Long pnId) {
+        log.debug("Entering getVnCareplanIcdMapListPerVisit | pnId: {}", pnId);
+
+        List<VnCareplanIcdMapResponse> response = mapper.fromProjectionToResponse(
+                repository.getVnCareplanIcdPerVisitNoteProjection(pnId)
+        );
+        logResult("VnCareplanIcdMap List Per VisitNote Retrieved ", "getVnCareplanIcdMapListPerVisit", pnId, null, response);
+
+        return response;
+    }
+    //End Dec 09, 2026 TaukirS (ER 1030 - integrate ai tool for visitnote summary)
+
     // =========================================================================
     //  Internal Helper Methods
     // =========================================================================

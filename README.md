@@ -55,6 +55,30 @@ flowchart TD
 3. **Pre-Visit Clinical Intake (`CLINICAL_STAFF`):** Record initial vitals, intake notes, and draft preliminary lab orders.
 4. **Physician Consultation (`DOCTOR`):** Complete **Visit Notes**, assign ICD diagnoses, finalize care plans, and approve lab orders.
 
+---
+
+### 🤖 AI Clinical Encounter Summary (`Spring AI`)
+
+Synthesizes cohesive clinical handoff narratives from structured visit records (`GET /v1/visit-notes/{pnId}/ai-summary`) using **Spring AI 2.0 (`ChatClient`)**:
+
+- **N+1-Free Aggregation:** Batch-fetches `VisitNote`, ranked `ICD-10 Diagnoses`, `Care Plans`, and `Lab Orders` with mapped ICDs using in-memory `groupingBy` assembly.
+- **PII Redaction Boundary:** Strips `patientName`, `providerName`, `officeName`, and internal DB IDs (`tranId`) into a clean `AiVisitNoteInput` Java Record before calling the external LLM.
+- **Graceful Deterministic Fallback:** Automatically returns a Java-built clinical summary (`aiGenerated: false`) if the LLM API times out or hits rate limits, preventing `500` errors.
+- **RBAC Protected:** Secured via Spring Security `@PreAuthorize` for authorized clinical roles.
+
+```mermaid
+flowchart LR
+    API["GET /ai-summary<br/>(JWT + RBAC)"] --> DB["N+1-Free Batch Queries<br/>(Visit, ICD-10, Labs, CarePlans)"]
+    DB --> PII["PII Redaction Record<br/>(AiVisitNoteInput)"]
+    PII --> AI["Spring AI ChatClient<br/>(Groq API)"]
+    AI -->|Success| OK["Narrative Summary<br/>(aiGenerated: true)"]
+    AI -.->|API Error / Timeout| FB["Deterministic Java Fallback<br/>(aiGenerated: false)"]
+```
+
+**New Environment Variables:** `GROQ_API_KEY` (LLM API key) and `GROQ_MODEL` (default: `openai/gpt-oss-120b`).
+
+---
+
 ## 🛠️ Tech Stack
 
 | Category                  | Technology                                           |

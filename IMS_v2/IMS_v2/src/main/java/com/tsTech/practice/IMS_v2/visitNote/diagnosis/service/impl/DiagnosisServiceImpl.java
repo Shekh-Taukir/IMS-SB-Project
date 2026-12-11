@@ -8,6 +8,7 @@ import com.tsTech.practice.IMS_v2.setup.icd.entities.ICD;
 import com.tsTech.practice.IMS_v2.setup.icd.repository.IcdRepository;
 import com.tsTech.practice.IMS_v2.visitNote.core.entities.VisitNote;
 import com.tsTech.practice.IMS_v2.visitNote.core.repository.VisitNoteRepository;
+import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.projection.DiagnosisIcdMapProjection;
 import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.projection.DiagnosisProjection;
 import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.request.DiagnosisCreateRequest;
 import com.tsTech.practice.IMS_v2.visitNote.diagnosis.dto.request.DiagnosisIcdMapRequest;
@@ -292,6 +293,30 @@ public class DiagnosisServiceImpl implements DiagnosisService {
         Diagnosis diagnosis = diagnosisRepository.getEntityById(pnId, diagnosisId);
         diagnosisRepository.delete(diagnosis);
         logResult("Deleted", "deleteDiagnosisById", pnId, diagnosisId, null, null);
+    }
+
+    @Override
+    public DiagnosisResponse getDiagnosisByPnId(Long patientId, Long pnId) {
+        log.debug("Entering getDiagnosisByPnId() | patientId: {} | pnId: {}", patientId, pnId);
+
+        //checks that patient id is valid or not
+        patientRepository.patientExistsById(patientId);
+
+        //get the diagnosis detail by pnId
+        DiagnosisProjection diagnosisProjectionByPnId = diagnosisRepository.getDiagnosisProjectionListByPnId(patientId, pnId);
+
+        //get the projection list of icds that are added in diagnosis for pnId, and convert it into response list
+        List<DiagnosisIcdMapResponse> diagnosisIcdMapResponseListByPnId = diagnosisIcdMapMapper.fromProjectionToResponseList(
+                diagnosisIcdMapRepository.getDiagnosisIcdProjection(diagnosisProjectionByPnId.getTranId())
+        );
+
+        //generate the diagnosis response from diagnosisProjection by pnId and list of corresponding icds added in that diagnosis
+        DiagnosisResponse response = diagnosisMapper.fromProjectionToResponse(
+                diagnosisProjectionByPnId, diagnosisIcdMapResponseListByPnId
+        );
+        
+        logResult("Diagnosis By PnId Retrieved", "getDiagnosisByPnId", pnId, null, patientId, response);
+        return response;
     }
 
     // =========================================================================

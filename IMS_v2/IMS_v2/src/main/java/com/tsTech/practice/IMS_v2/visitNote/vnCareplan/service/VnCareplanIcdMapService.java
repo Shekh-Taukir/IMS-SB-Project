@@ -16,4 +16,6 @@ public interface VnCareplanIcdMapService {
     List<VnCareplanIcdMapResponse> updateVnCareplanIcdMapById(Long vnCareplanId, VnCareplanIcdMapRequest request);
 
     void deleteVnCareplanIcdMap(Long vnCareplanId);
+
+    List<VnCareplanIcdMapResponse> getVnCareplanIcdMapListPerVisit(Long pnId);
 }

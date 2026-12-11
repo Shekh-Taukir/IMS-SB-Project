@@ -13,6 +13,7 @@ import com.tsTech.practice.IMS_v2.visitNote.core.entities.VisitNote;
 import com.tsTech.practice.IMS_v2.visitNote.core.mapper.VisitNoteMapper;
 import com.tsTech.practice.IMS_v2.visitNote.core.repository.VisitNoteRepository;
 import com.tsTech.practice.IMS_v2.visitNote.core.service.VisitNoteService;
+import com.tsTech.practice.IMS_v2.visitNote.core.utils.VisitNoteCommonUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.util.ReflectionUtils;
@@ -32,8 +33,9 @@ import java.util.Map;
 // Version history:
 //
 // v1.1 || type : Change || Aug 20, 2026 || TaukirS (ER 1015 - visitnote entity coding)
+// v1.2 || type : Change || Dec 09, 2026 || TaukirS (ER 1030 - integrate ai tool for visitnote summary)
 
-/////////////////////////////////////////////
+/// //////////////////////////////////////////
 
 @Service
 @Slf4j
@@ -63,7 +65,7 @@ public class VisitNoteServiceImpl implements VisitNoteService {
 
         VisitNoteResponse response = visitNoteMapper.toResponse(visitNoteRepository.save(visitNote));
 
-        logResult("New Visit created", "createVisit", request.patientId(), null, request, response);
+        VisitNoteCommonUtil.logResult("New Visit created", "createVisit", request.patientId(), null, request, response);
         return response;
     }
 
@@ -74,7 +76,7 @@ public class VisitNoteServiceImpl implements VisitNoteService {
                 visitNoteRepository.getVisitNoteProjById(patientId, pnId)
         );
 
-        logResult("Retrieved visit", "getVisitById", patientId, pnId, null, response);
+        VisitNoteCommonUtil.logResult("Retrieved visit", "getVisitById", patientId, pnId, null, response);
         return response;
     }
 
@@ -85,7 +87,7 @@ public class VisitNoteServiceImpl implements VisitNoteService {
                 visitNoteRepository.findAllVisitNotes(patientId)
         );
 
-        logResult("Retrieved List", "getAllVisits", patientId, null, null, responses);
+        VisitNoteCommonUtil.logResult("Retrieved List", "getAllVisits", patientId, null, null, responses);
         return responses;
     }
 
@@ -105,7 +107,7 @@ public class VisitNoteServiceImpl implements VisitNoteService {
         updateVisitTypeInVisit(request.visitTypeId(), visitNote);
 
         VisitNoteResponse response = visitNoteMapper.toResponse(visitNoteRepository.save(visitNote));
-        logResult("Visit Note Updated", "updateVisitById", patientId, pnId, request, response);
+        VisitNoteCommonUtil.logResult("Visit Note Updated", "updateVisitById", patientId, pnId, request, response);
         return response;
     }
 
@@ -115,7 +117,7 @@ public class VisitNoteServiceImpl implements VisitNoteService {
         log.debug("Entering deleteVisitById() | patientId: {} | pnId: {}", patientId, pnId);
         VisitNote visitNote = visitNoteRepository.getEntityById(patientId, pnId);
         visitNoteRepository.delete(visitNote);
-        logResult("Visit deleted", "deleteVisitById", patientId, pnId, null, null);
+        VisitNoteCommonUtil.logResult("Visit deleted", "deleteVisitById", patientId, pnId, null, null);
     }
 
     @Override
@@ -142,7 +144,7 @@ public class VisitNoteServiceImpl implements VisitNoteService {
             }
         });
         VisitNoteResponse response = visitNoteMapper.toResponse(visitNoteRepository.save(visitNote));
-        logResult("Patch update of visit", "patchUpdateVisitById", patientId, pnId, patchUpdate, response);
+        VisitNoteCommonUtil.logResult("Patch update of visit", "patchUpdateVisitById", patientId, pnId, patchUpdate, response);
         return response;
     }
 
@@ -150,24 +152,24 @@ public class VisitNoteServiceImpl implements VisitNoteService {
     //  Internal Helper Methods
     // =========================================================================
 
-    void logResult(String action, String methodName, Long patientId, Long pnId, Object inputData, Object resultData) {
-        String logString = "VisitNote: " + action + " | " + methodName + " | patientId: " + patientId;
-
-        if (pnId != null)
-            logString += " | pnId: " + pnId;
-
-        log.debug(logString);
-        if (log.isTraceEnabled()) {
-
-            if (inputData != null)
-                logString += " | inputData: " + inputData;
-
-            if (resultData != null)
-                logString += " | resultData: " + resultData;
-
-            log.trace(logString);
-        }
-    }
+//    void VisitNoteCommonUtil.logResult(String action, String methodName, Long patientId, Long pnId, Object inputData, Object resultData) {
+//        String logString = "VisitNote: " + action + " | " + methodName + " | patientId: " + patientId;
+//
+//        if (pnId != null)
+//            logString += " | pnId: " + pnId;
+//
+//        log.debug(logString);
+//        if (log.isTraceEnabled()) {
+//
+//            if (inputData != null)
+//                logString += " | inputData: " + inputData;
+//
+//            if (resultData != null)
+//                logString += " | resultData: " + resultData;
+//
+//            log.trace(logString);
+//        }
+//    }
 
     private void updateProviderInVisit(Long providerId, VisitNote visitNote) {
         if (providerId != null && !(visitNote
