@@ -1,8 +1,8 @@
 package com.tsTech.practice.IMS_v2.visitNote.core.service;
 
-import com.tsTech.practice.IMS_v2.visitNote.core.dto.request.AiVisitNoteInput;
+import com.tsTech.practice.IMS_v2.visitNote.core.dto.response.AiVisitNoteSummaryResponse;
 
 public interface VisitNoteSummaryService {
 
-    AiVisitNoteInput getAiVisitNoteSummary(Long patientId, Long pnId);
+    AiVisitNoteSummaryResponse getAiVisitNoteSummary(Long patientId, Long pnId);
 }

@@ -2,6 +2,7 @@ package com.tsTech.practice.IMS_v2.visitNote.core.controller;
 
 import com.tsTech.practice.IMS_v2.visitNote.core.dto.request.AiVisitNoteInput;
 import com.tsTech.practice.IMS_v2.visitNote.core.dto.request.VisitNoteRequest;
+import com.tsTech.practice.IMS_v2.visitNote.core.dto.response.AiVisitNoteSummaryResponse;
 import com.tsTech.practice.IMS_v2.visitNote.core.dto.response.VisitNoteResponse;
 import com.tsTech.practice.IMS_v2.visitNote.core.service.VisitNoteService;
 import com.tsTech.practice.IMS_v2.visitNote.core.service.VisitNoteSummaryService;
@@ -87,8 +88,8 @@ public class VisitNoteController {
 
     @GetMapping("/ai-summary" + PAT_URL + ID_URL)
     @PreAuthorize("hasAnyRole('FRONT_DESK', 'CLINICAL_STAFF', 'DOCTOR', 'ADMIN')")
-    public ResponseEntity<AiVisitNoteInput> getAiVisitNoteSummary(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId) {
-        AiVisitNoteInput result = visitNoteSummaryService.getAiVisitNoteSummary(patientId, pnId);
+    public ResponseEntity<AiVisitNoteSummaryResponse> getAiVisitNoteSummary(@PathVariable("patId") Long patientId, @PathVariable("id") Long pnId) {
+        AiVisitNoteSummaryResponse result = visitNoteSummaryService.getAiVisitNoteSummary(patientId, pnId);
         return ResponseEntity.ok(result);
     }
 }
