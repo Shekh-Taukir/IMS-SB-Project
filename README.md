@@ -1,6 +1,6 @@
-# 🏥 IMS V2 — Clinical Information Management System (Backend)
+# 🏥 IMS V2 — Clinical Intelligent Medical System (Backend)
 
-A production-ready, end-to-end **Clinical & Hospital Information Management System (IMS)** REST API built with **Spring Boot** and **PostgreSQL**. Designed around real-world clinic workflows—from patient registration and insurance onboarding to pre-visit clinical intake, physician visit notes, ICD diagnosis mapping, care plans, and lab orders.
+A production-ready, end-to-end **Clinical & Hospital Intelligent Medical System (IMS)** REST API built with **Spring Boot** and **PostgreSQL**. Designed around real-world clinic workflows—from patient registration and insurance onboarding to pre-visit clinical intake, physician visit notes, ICD diagnosis mapping, care plans, and lab orders.
 
 > 🔗 **Live Interactive API Docs (Swagger UI):** https://ims-practice-sb-project.onrender.com/swagger-ui/index.html  
 > _(Note: Hosted on Render's free tier—please allow ~40 seconds for initial server wake-up on the first request.)_
