@@ -170,5 +170,6 @@ IMS-practice-SB-Project/
 - [x] JWT Authentication with Refresh Tokens & 4-Tier RBAC
 - [x] Grouped OpenAPI / Swagger UI documentation
 - [x] Dockerization & Cloud Deployment (Render + Cloud PostgreSQL)
-- [ ] Unit & Integration Testing (JUnit 5, Mockito, Testcontainers)
+- [x] Unit & Integration Testing (JUnit 5, Mockito, Testcontainers)
+- [ ] Distributed Caching & Session/Token Management using Redis
 - [ ] Event-driven Lab Order notifications using Apache Kafka
