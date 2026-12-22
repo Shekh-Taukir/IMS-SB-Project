@@ -12,22 +12,26 @@ import lombok.*;
 
 import java.time.LocalDate;
 
-////////////////////////////////////////////////
+/// /////////////////////////////////////////////
 //
 // Name: Patient Mst entity
 //
- // Description:
+// Description:
 //
- // Version history:
+// Version history:
 //
- // v1.1 || type : Change || Jun 18, 2026 || TaukirS (ER 1001 - patient mst setup)
+// v1.1 || type : Change || Jun 18, 2026 || TaukirS (ER 1001 - patient mst setup)
 // v1.2 || type : Change || Jul 23, 2026 || TaukirS (ER 1007 - logging and dto to record changes)
 // v1.3 || type : Change || Jul 29, 2026 || TaukirS (ER 1011 - flyway integration & add office and provider in patient)
-////////////////////////////////////////////////
+// v1.4 || type : Change || Dec 14, 2026 || TaukirS (ER 1031 - unit testing for patient repository)
+
+/// /////////////////////////////////////////////
 
 @Entity
 @Getter
 @Setter
+//Dec 14, 2026 TaukirS (ER 1031 - unit testing for patient repository)
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "patient_mst_sb")

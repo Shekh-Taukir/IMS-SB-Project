@@ -4,14 +4,11 @@ import com.tsTech.practice.IMS_v2.common.entity.base.BaseEntity;
 import com.tsTech.practice.IMS_v2.common.entity.enums.UserPrefixEnum;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.LocalDate;
 
-////////////////////////////////////////////////
+/// /////////////////////////////////////////////
 //
 // Name: Provider Entity
 //
@@ -20,11 +17,15 @@ import java.time.LocalDate;
 // Version history:
 //
 // v1.1 || type : Change || Jul 28, 2026 || TaukirS (ER 1010 - office api setup changes)
-////////////////////////////////////////////////
+// v1.2 || type : Change || Dec 14, 2026 || TaukirS (ER 1031 - unit testing for patient repository)
+
+/// /////////////////////////////////////////////
 
 @Entity
 @Getter
 @Setter
+//Dec 14, 2026 TaukirS (ER 1031 - unit testing for patient repository)
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "doctor_mst_sb")

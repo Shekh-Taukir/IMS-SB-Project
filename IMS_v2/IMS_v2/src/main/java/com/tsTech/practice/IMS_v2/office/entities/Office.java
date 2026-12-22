@@ -5,12 +5,9 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
-////////////////////////////////////////////////
+/// /////////////////////////////////////////////
 //
 // Name: Office Entity
 //
@@ -19,11 +16,15 @@ import lombok.Setter;
 // Version history:
 //
 // v1.1 || type : Change || Jul 28, 2026 || TaukirS (ER 1010 - office api setup changes)
-////////////////////////////////////////////////
+// v1.1 || type : Change || Dec 14, 2026 || TaukirS (ER 1031 - unit testing for patient repository)
+
+/// /////////////////////////////////////////////
 
 @Entity
 @Getter
 @Setter
+//Dec 14, 2026 TaukirS (ER 1031 - unit testing for patient repository)
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "office_mst_sb")

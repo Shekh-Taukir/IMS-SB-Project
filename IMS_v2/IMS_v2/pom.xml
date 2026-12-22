@@ -19,6 +19,7 @@
     // v1.7 || type : Change || Dec 01, 2026 || TaukirS (ER 1023 - spring security setup coding)
     // v1.8 || type : Change || Dec 03, 2026 || TaukirS (ER 1025 - swagger integration for api docs)
     // v1.9 || type : Change || Dec 10, 2026 || TaukirS (ER 1030 - integrate ai tool for visitnote summary)
+    // v2.0 || type : Change || Dec 14, 2026 || TaukirS (ER 1031 - unit testing for patient repository)
     ////////////////////////////////////////////////
     -->
     <modelVersion>4.0.0</modelVersion>
@@ -201,6 +202,27 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-jackson2</artifactId>
         </dependency>
+
+        <!--//Start Dec 14, 2026 TaukirS (ER 1031 - unit testing for patient repository)-->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-testcontainers</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!--//End Dec 14, 2026 TaukirS (ER 1031 - unit testing for patient repository)-->
+
     </dependencies>
 
     <build>
